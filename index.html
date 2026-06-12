@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>サボり許可証 発行所｜全日本サボり推進協会</title>
+<meta property="og:title" content="サボり許可証 発行所">
+<meta property="og:description" content="本日、堂々と休むためのお手続きはこちら。罪悪感を完全無効化します。">
+<style>
+  :root {
+    --paper: #f7f1e3;
+    --paper-deep: #ece1c6;
+    --ink: #3a3226;
+    --ink-soft: #6b5d42;
+    --gold: #b8963e;
+    --gold-deep: #8f7022;
+    --red: #c0392b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", serif;
+    background:
+      repeating-linear-gradient(115deg, rgba(120,100,60,0.03) 0 2px, transparent 2px 6px),
+      radial-gradient(ellipse at 50% 0%, var(--paper) 50%, var(--paper-deep) 100%);
+    min-height: 100vh;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 16px 48px;
+  }
+  .wrap { width: 100%; max-width: 600px; }
+
+  /* ── ヘッダー ── */
+  header {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  .org-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    color: var(--ink-soft);
+  }
+  .org-mark::before, .org-mark::after {
+    content: "";
+    width: 36px; height: 1px;
+    background: var(--gold);
+  }
+  h1 {
+    margin-top: 10px;
+    font-size: clamp(30px, 8vw, 42px);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-indent: 0.18em;
+  }
+  .lead {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--ink-soft);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── 許可証キャンバス ── */
+  .cert-holder {
+    margin-top: 6px;
+    border-radius: 6px;
+    box-shadow: 0 14px 38px rgba(58,50,38,0.22), 0 3px 8px rgba(58,50,38,0.12);
+    overflow: hidden;
+    transform: rotate(-0.4deg);
+    transition: transform .25s ease;
+  }
+  .cert-holder.stamping { animation: stamp-in .45s ease; }
+  @keyframes stamp-in {
+    0%   { transform: rotate(-0.4deg) scale(0.97); opacity: 0.4; }
+    60%  { transform: rotate(-0.4deg) scale(1.015); opacity: 1; }
+    100% { transform: rotate(-0.4deg) scale(1); }
+  }
+  /* ★特別発行：金の後光 */
+  .cert-holder.special {
+    box-shadow:
+      0 0 0 3px rgba(212,175,55,0.85),
+      0 0 28px 6px rgba(212,175,55,0.55),
+      0 14px 38px rgba(58,50,38,0.25);
+    animation: special-glow 1.6s ease-in-out infinite alternate;
+  }
+  @keyframes special-glow {
+    from { box-shadow: 0 0 0 3px rgba(212,175,55,0.85), 0 0 18px 3px rgba(212,175,55,0.4),  0 14px 38px rgba(58,50,38,0.25); }
+    to   { box-shadow: 0 0 0 3px rgba(212,175,55,0.95), 0 0 36px 10px rgba(212,175,55,0.65), 0 14px 38px rgba(58,50,38,0.25); }
+  }
+  canvas { display: block; width: 100%; height: auto; }
+
+  /* ── 操作ボタン ── */
+  .actions {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    letter-spacing: 0.14em;
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+  }
+  button:active { transform: translateY(1px); }
+  .btn-primary {
+    padding: 18px 20px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #fdf9ee;
+    background: linear-gradient(180deg, #4a4030, var(--ink));
+    box-shadow: 0 4px 0 #241e15, 0 8px 18px rgba(58,50,38,0.3);
+  }
+  .btn-primary:hover { background: linear-gradient(180deg, #5a4e3a, #443b2c); }
+  .btn-row { display: flex; gap: 10px; }
+  .btn-sub {
+    flex: 1;
+    padding: 13px 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    background: rgba(255,255,255,0.55);
+    border: 1.5px solid var(--gold);
+  }
+  .btn-sub:hover { background: rgba(184,150,62,0.16); }
+
+  /* ── 設定 ── */
+  .settings {
+    margin-top: 20px;
+    padding: 14px 16px;
+    border: 1px dashed var(--gold);
+    border-radius: 4px;
+    background: rgba(255,255,255,0.35);
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .settings-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .settings label { display: flex; align-items: center; gap: 6px; cursor: pointer; letter-spacing: 0.06em; }
+  .settings input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--gold-deep); }
+  .settings input[type="text"] {
+    flex: 1;
+    min-width: 140px;
+    font-family: inherit;
+    font-size: 13px;
+    padding: 7px 10px;
+    border: 1px solid rgba(143,112,34,0.5);
+    border-radius: 3px;
+    background: #fffdf6;
+    color: var(--ink);
+  }
+  .settings input[type="text"]:disabled { opacity: 0.4; }
+
+  footer {
+    margin-top: 30px;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    letter-spacing: 0.1em;
+    text-align: center;
+    line-height: 2;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="org-mark">全日本サボり推進協会</div>
+    <h1>サボり許可証 発行所</h1>
+    <p class="lead">本日、堂々と休むためのお手続きはこちら。<br>発行された許可証は、罪悪感を完全に無効化します。</p>
+  </header>
+
+  <div class="cert-holder" id="certHolder">
+    <canvas id="cert" width="1200" height="675"></canvas>
+  </div>
+
+  <div class="actions">
+    <button class="btn-primary" id="btnIssue">本日のサボり許可証を再発行する</button>
+    <div class="btn-row">
+      <button class="btn-sub" id="btnSave">画像を保存</button>
+      <button class="btn-sub" id="btnShare">Xでシェア</button>
+    </div>
+  </div>
+
+  <div class="settings">
+    <div class="settings-row">
+      <label><input type="checkbox" id="wmToggle"> 発行所クレジットを入れる</label>
+      <input type="text" id="wmText" placeholder="@あなたのアカウント名" maxlength="30" disabled>
+    </div>
+  </div>
+
+  <footer>
+    ※本許可証の効力は気持ちの問題です。明日のあなたが処理します。<br>
+    発行：全日本サボり推進協会（会長 意識2流の気ままトレーナー）
+  </footer>
+</div>
+
+<script>
+'use strict';
+
+const REASONS = [
+  // 天候・自然現象系
+  '雨が降る可能性が0.1%存在するため',
+  '本日の湿度が筋トレに適さないと判断されたため',
+  '風が強い気がするため',
+  '月が満ちているため',
+  '月が欠けているため',
+  '夕焼けが綺麗になる予報のため',
+  '気圧が低い……気がするため',
+  '今日の空がジムよりも広かったため',
+  '花粉が筋繊維の集中力を妨げるおそれがあるため',
+  '本日は大気の状態が不安定なため（心も）',
+  // 身体の科学（風）系
+  '超回復が本日午後まで延長されたため',
+  '筋肉が「まだ寝てる」と申告したため',
+  '中枢神経が在宅勤務を希望したため',
+  '乳酸が前回分をまだ清算していないため',
+  '本日のやる気指数が基準値（3）を下回ったため',
+  '体内のクレアチンが充填中のため',
+  'テストステロンが本日有給のため',
+  '自律神経の調整日として推奨されそうな日のため',
+  '関節の声に耳を傾けた結果のため',
+  '筋肉痛の気配を0.2秒感じたため',
+  // 筋肉擬人化系
+  '大胸筋から休暇申請が提出され、これを承認したため',
+  '僧帽筋がストライキを決行中のため',
+  '腹筋が「明日から本気を出す」と宣言したため',
+  'ハムストリングとの交渉が決裂したため',
+  '上腕二頭筋が燃え尽き症候群のため',
+  '広背筋との信頼関係を再構築する期間のため',
+  'ふくらはぎが既に限界を主張しているため（階段で）',
+  '筋肉たちの労働組合に配慮したため',
+  '三角筋が「私はもう十分丸い」と主張したため',
+  '体幹が「今日は支えたくない」と申し出たため',
+  // 役所・公文書パロディ系
+  '休養申請書の書類に不備がなかったため',
+  '本日がサボり推進週間の初日であるため',
+  '第3条「なんとなく」が適用されたため',
+  '前例があるため',
+  '総合的かつ俯瞰的な判断のため',
+  '諸般の事情のため',
+  '関係各所との調整がつかなかったため（主に布団）',
+  'やる気の予算が今期分を使い切ったため',
+  '担当者（自分）が不在のため',
+  '本件は来期に持ち越しが妥当と判断されたため',
+  // 生活あるある系
+  '靴下の左だけ行方不明のため',
+  '髪のセットが今日一番うまくいったため（汗で崩せない）',
+  '洗濯したジムウェアがまだ乾いていないため',
+  'シャンプーの詰め替えを今日やると決めていたため',
+  '冷蔵庫のプリンの賞味期限が本日のため',
+  'ソファと身体の相性が今日だけ異常に良いため',
+  '観たいドラマの続きが今日配信されたため',
+  'イヤホンの充電が74%しかないため',
+  'ジムバッグに荷物を詰める体力を温存するため',
+  '玄関までの距離が本日は特に遠いため',
+  // 明日の自分系
+  '明日の自分が2倍やると約束したため',
+  '明日の自分への信頼が厚すぎるため',
+  '未来の自分に投資（丸投げ）するため',
+  '今日休むことで明日の伸びしろが生まれるため',
+  '明日の自分はきっと別人のため',
+  // 自己肯定系
+  '昨日ちゃんと生きたため',
+  '今日も呼吸を一日続ける予定のため',
+  '存在しているだけで十分カロリーを消費しているため',
+  '心拍は今日も休まず動いており、もう運動したと言えるため',
+  '通勤だけで本日の運動ノルマは消化済みと判断したため',
+  // ジム環境系
+  '好きなマシンが使われている予感がするため',
+  'ジムが混んでいる映像が脳内に流れたため',
+  '今日のジムのBGMが好みじゃない可能性があるため',
+  'マシンの待ち時間で疲れるおそれがあるため',
+  'ロッカーの暗証番号を考えるのが面倒なため',
+  // 哲学・スピ系
+  '宇宙の流れが「休め」と言っているため',
+  '本日のバイオリズムが地下にあるため',
+  '風水的にジムの方角が悪いため（調べてない）',
+  '占いで「無理は禁物」と出たため（5位だった）',
+  '身体は資本であり、資本は寝かせて増やすものであるため',
+  // 真顔の屁理屈系
+  'なんか今日じゃない気がするため',
+  '行かない勇気も筋力のうちのため',
+  '「休むのもトレーニング」を信じ抜くため',
+  '継続のコツは頑張りすぎないことだと何かで読んだため',
+  'ジムへの愛を確かめる距離が必要なため',
+  '行こうと思った時点で実質行ったため',
+  '脳内でフルセット完遂済みのため',
+  '昨日のトレーニングの余韻を大切にしたいため',
+  'フォームの研究（動画視聴）を優先するため',
+  '知識のインプット期間と位置づけたため',
+  // 食事系
+  'チートデイの前倒し実施が決定されたため',
+  'プロテインは飲んだので半分行ったようなものであるため',
+  '今日の夕飯がトレーニングと両立できない美味しさのため',
+  '食べた分は明日まとめて精算する制度を導入したため',
+  '胃腸を休めるにはまず全身を休める必要があるため',
+  // 時間・スケジュール系
+  '気づいたらこんな時間のため',
+  '今から行くと睡眠に支障が出るため（科学的配慮）',
+  '二度寝の途中で目覚めるのは身体に悪いため',
+  '本日の予定表に「休む」と書いてあったため（今書いた）',
+  '時間はあったが、タイミングがなかったため',
+  // メンタル系
+  '心の超回復期間のため',
+  'モチベーションが充電器に刺さったままのため',
+  'やる気の在庫切れにつき、次回入荷待ちのため',
+  '自分に優しくすることを今週の目標にしたため',
+  '罪悪感とは本日をもって和解したため',
+  // 大喜利系
+  '飼ってもいない猫が膝に乗ってきたため',
+  'ダンベルの夢を見たので実質筋トレ済みのため',
+  '鏡の中の自分が「今日はいい」と頷いたため',
+  '本日は地球の重力がいつもより強いため',
+  '理由など必要ないため（第1条）',
+];
+
+// ★特別発行（レア枠）── 出現率4%
+const SPECIAL_REASONS = [
+  '全身656の筋肉による満場一致で休養が可決されたため（賛成656・反対0・棄権0）',
+  '神も7日目に休んだという前例が確認されたため',
+  '会長が直々に「俺も今日サボる」と表明したため',
+  '100年に一度の「何もしなくていい日」に当選したため',
+  '協会創立以来の「永年サボり功労賞」の受賞が内定したため',
+  '本日の強運をジムではなく宝くじに回すべきと判断されたため',
+  '人生で一番若い日である本日を、最大限ダラダラ過ごす権利が認められたため',
+  'サボりの殿堂入りが満場一致で決定したため',
+  '明日のあなたが「全部任せろ」と書面で誓約したため（公正証書）',
+  'この許可証を引き当てた時点で、本日の運動量は十分とみなされるため',
+];
+const SPECIAL_RATE = 0.04;
+
+const COLORS = {
+  paper: '#f7f1e3', paperDeep: '#efe6cf',
+  ink: '#3a3226', inkSoft: '#6b5d42', inkDate: '#5d513b',
+  gold: '#b8963e', goldDeep: '#8f7022', red: '#c0392b',
+};
+const SERIF = '"Yu Mincho", "YuMincho", "Hiragino Mincho ProN", serif';
+const W = 1200, H = 675;
+
+const canvas = document.getElementById('cert');
+const ctx = canvas.getContext('2d');
+const certHolder = document.getElementById('certHolder');
+const wmToggle = document.getElementById('wmToggle');
+const wmText = document.getElementById('wmText');
+
+let currentReason = null;
+let currentSerial = null;
+let currentSpecial = false;
+
+// URLパラメータ（素材書き出し・動作確認用）: ?sp=1 で特別発行固定 / ?r=N で理由番号固定
+const devParams = new URLSearchParams(location.search);
+
+function rollIssue() {
+  const isSpecial = devParams.has('sp') || Math.random() < SPECIAL_RATE;
+  const pool = isSpecial ? SPECIAL_REASONS : REASONS;
+  const forced = devParams.get('r');
+  const idx = forced !== null
+    ? Math.min(Math.max(parseInt(forced, 10) || 0, 0), pool.length - 1)
+    : Math.floor(Math.random() * pool.length);
+  return { isSpecial, reason: pool[idx] };
+}
+
+function makeSerial(date, isSpecial) {
+  const n = Math.floor(Math.random() * 999) + 1;
+  const mmdd = String(date.getMonth() + 1).padStart(2, '0') + String(date.getDate()).padStart(2, '0');
+  const prefix = isSpecial ? 'SP' : String(date.getFullYear());
+  return `第${prefix}-${mmdd}-${String(n).padStart(3, '0')}号`;
+}
+
+function formatDate(date) {
+  return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日　発行`;
+}
+
+function setFont(weight, size) {
+  ctx.font = `${weight} ${size}px ${SERIF}`;
+}
+
+// 理由テキストを幅に収める（縮小 → 2行折り返し）
+function fitReason(text, maxWidth) {
+  const sizes = [44, 40, 36, 33];
+  for (const size of sizes) {
+    setFont('700', size);
+    if (ctx.measureText(text).width <= maxWidth) {
+      return { lines: [text], size };
+    }
+  }
+  // 2行に分割（句読点・括弧前を優先、なければ中央）
+  const size = 36;
+  setFont('700', size);
+  const mid = Math.floor(text.length / 2);
+  let breakAt = mid;
+  const preferred = ['、', '（', 'が', 'を', 'に', 'は'];
+  for (let offset = 0; offset <= 6; offset++) {
+    const candidates = [mid + offset, mid - offset];
+    const found = candidates.find(i => i > 3 && i < text.length - 3 && preferred.includes(text[i]));
+    if (found !== undefined) {
+      breakAt = text[found] === '、' || preferred.slice(2).includes(text[found]) ? found + 1 : found;
+      break;
+    }
+  }
+  return { lines: [text.slice(0, breakAt), text.slice(breakAt)], size };
+}
+
+function drawFrame() {
+  // 紙背景
+  const grad = ctx.createRadialGradient(W / 2, H * 0.38, 80, W / 2, H * 0.5, W * 0.62);
+  grad.addColorStop(0, COLORS.paper);
+  grad.addColorStop(1, COLORS.paperDeep);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // 斜めグレイン
+  ctx.save();
+  ctx.strokeStyle = 'rgba(120,100,60,0.028)';
+  ctx.lineWidth = 2;
+  for (let x = -H; x < W + H; x += 6) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x - H * 0.47, H);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // 二重枠
+  ctx.strokeStyle = COLORS.gold;
+  ctx.lineWidth = 5;
+  ctx.strokeRect(24.5, 24.5, W - 49, H - 49);
+  ctx.strokeStyle = COLORS.goldDeep;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(35, 35, W - 70, H - 70);
+
+  // 四隅の飾り
+  ctx.strokeStyle = COLORS.goldDeep;
+  ctx.lineWidth = 3;
+  const c = 42, len = 56;
+  const corners = [
+    [c, c, 1, 1], [W - c, c, -1, 1], [c, H - c, 1, -1], [W - c, H - c, -1, -1],
+  ];
+  for (const [x, y, dx, dy] of corners) {
+    ctx.beginPath();
+    ctx.moveTo(x + dx * len, y);
+    ctx.lineTo(x, y);
+    ctx.lineTo(x, y + dy * len);
+    ctx.stroke();
+  }
+}
+
+function drawStamp(isSpecial) {
+  ctx.save();
+  ctx.translate(1034, 557);
+  ctx.rotate(-9 * Math.PI / 180);
+  ctx.globalAlpha = 0.82;
+  ctx.strokeStyle = COLORS.red;
+  ctx.lineWidth = 6;
+  const s = 62; // 半径相当
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(-s, -s, s * 2, s * 2, 8);
+  else ctx.rect(-s, -s, s * 2, s * 2);
+  ctx.stroke();
+  ctx.fillStyle = COLORS.red;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  if (isSpecial) {
+    // 二重枠＋「特別許可」4文字（右から縦読み2列）
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(-s + 9, -s + 9, (s - 9) * 2, (s - 9) * 2, 5);
+    else ctx.rect(-s + 9, -s + 9, (s - 9) * 2, (s - 9) * 2);
+    ctx.stroke();
+    setFont('700', 36);
+    ctx.fillText('特', 21, -20);
+    ctx.fillText('別', 21, 20);
+    ctx.fillText('許', -21, -20);
+    ctx.fillText('可', -21, 20);
+  } else {
+    setFont('700', 46);
+    ctx.fillText('許', 0, -25);
+    ctx.fillText('可', 0, 25);
+  }
+  ctx.restore();
+}
+
+function drawCertificate() {
+  const date = new Date();
+  ctx.clearRect(0, 0, W, H);
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+  drawFrame();
+
+  // ★特別発行：背景に大きな「特」の透かし
+  if (currentSpecial) {
+    ctx.save();
+    ctx.translate(W / 2, H / 2 + 20);
+    ctx.rotate(-8 * Math.PI / 180);
+    ctx.fillStyle = 'rgba(184,150,62,0.09)';
+    setFont('700', 300);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('特', 0, 0);
+    ctx.restore();
+  }
+
+  ctx.fillStyle = COLORS.ink;
+  ctx.textBaseline = 'alphabetic';
+
+  // 許可番号（右上）
+  ctx.textAlign = 'right';
+  setFont('400', 24);
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '3px';
+  if (currentSpecial) {
+    ctx.fillStyle = COLORS.red;
+    ctx.fillText(`★特別発行（出現率4%）　${currentSerial}`, 1100, 92);
+  } else {
+    ctx.fillStyle = COLORS.inkSoft;
+    ctx.fillText(`許可番号　${currentSerial}`, 1100, 92);
+  }
+
+  // タイトル
+  ctx.textAlign = 'center';
+  ctx.fillStyle = COLORS.ink;
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '16px';
+  setFont('700', 72);
+  const mainW = ctx.measureText('サボり').width;
+  setFont('700', 48);
+  const subW = ctx.measureText('許可証').width;
+  const totalW = mainW + subW + 8;
+  setFont('700', 72);
+  ctx.textAlign = 'left';
+  ctx.fillText('サボり', (W - totalW) / 2, 168);
+  setFont('700', 48);
+  ctx.fillText('許可証', (W - totalW) / 2 + mainW + 8, 168);
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+
+  // 飾り罫線
+  const ruleGrad = ctx.createLinearGradient(330, 0, 870, 0);
+  ruleGrad.addColorStop(0, 'rgba(184,150,62,0)');
+  ruleGrad.addColorStop(0.18, COLORS.gold);
+  ruleGrad.addColorStop(0.82, COLORS.gold);
+  ruleGrad.addColorStop(1, 'rgba(184,150,62,0)');
+  ctx.fillStyle = ruleGrad;
+  ctx.fillRect(330, 192, 540, 3);
+
+  // 本文
+  ctx.textAlign = 'center';
+  ctx.fillStyle = COLORS.ink;
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '2px';
+  setFont('400', 38);
+  ctx.fillText('あなたが本日 ジムを休むことを', W / 2, 258);
+  ctx.fillText('ここに正式に許可する', W / 2, 314);
+
+  // 理由（蛍光マーカー付き・自動フィット）
+  const { lines, size } = fitReason(`理由：${currentReason}`, 940);
+  setFont('700', size);
+  const lineHeight = size * 1.35;
+  const baseY = lines.length === 1 ? 392 : 378;
+  lines.forEach((line, i) => {
+    const y = baseY + i * lineHeight;
+    const w = ctx.measureText(line).width;
+    ctx.fillStyle = 'rgba(184,150,62,0.38)';
+    ctx.fillRect(W / 2 - w / 2 - 12, y - size * 0.32, w + 24, size * 0.52);
+    ctx.fillStyle = COLORS.ink;
+    ctx.fillText(line, W / 2, y);
+  });
+
+  // 効力
+  ctx.fillStyle = COLORS.inkSoft;
+  setFont('400', 26);
+  const effectY = lines.length === 1 ? 448 : 478;
+  const effectText = currentSpecial
+    ? '効力：罪悪感の完全無効化（永続）・本日の昼寝は公務扱い'
+    : '効力：罪悪感の完全無効化（本日限り・筋肉への悪影響なし）';
+  ctx.fillText(effectText, W / 2, effectY);
+
+  // 日付（左下）
+  ctx.textAlign = 'left';
+  ctx.fillStyle = COLORS.inkDate;
+  setFont('400', 25);
+  ctx.fillText(formatDate(date), 100, 600);
+
+  // 発行者（右下）
+  ctx.textAlign = 'right';
+  setFont('400', 25);
+  ctx.fillText('全日本サボり推進協会', 950, 568);
+  setFont('700', 31);
+  ctx.fillStyle = COLORS.ink;
+  ctx.fillText('会長　意識2流の気ままトレーナー', 950, 608);
+
+  drawStamp(currentSpecial);
+
+  // 透かし（任意）
+  if (wmToggle.checked && wmText.value.trim()) {
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(107,93,66,0.7)';
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '2px';
+    setFont('400', 21);
+    ctx.fillText(`発行所：${wmText.value.trim()}`, W / 2, 624);
+  }
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+}
+
+function issue() {
+  const { isSpecial, reason } = rollIssue();
+  currentSpecial = isSpecial;
+  currentReason = reason;
+  currentSerial = makeSerial(new Date(), isSpecial);
+  drawCertificate();
+  certHolder.classList.toggle('special', isSpecial);
+  certHolder.classList.remove('stamping');
+  void certHolder.offsetWidth; // アニメーション再発火
+  certHolder.classList.add('stamping');
+}
+
+function saveImage() {
+  const date = new Date();
+  const stamp = `${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}${String(date.getDate()).padStart(2, '0')}`;
+  canvas.toBlob((blob) => {
+    if (!blob) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `sabori_kyokasho_${stamp}.png`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }, 'image/png');
+}
+
+function shareToX() {
+  const text = currentSpecial
+    ? `【特別発行・出現率4%】本日のサボりが特別に許可されました。\n\n理由：${currentReason}\n\n#サボり許可証`
+    : `本日のサボりが正式に許可されました。\n\n理由：${currentReason}\n\n#サボり許可証`;
+  const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+  window.open(url, '_blank', 'noopener');
+}
+
+// ── 設定の保存・復元 ──
+const STORAGE_KEY = 'sabori-kyokasho-settings';
+
+const DEFAULT_WM_HANDLE = '@okapy_lab';
+
+function loadSettings() {
+  // 初期値：クレジットON（拡散画像が発行所に戻る導線）。ユーザーはOFF/変更自由
+  wmToggle.checked = true;
+  wmText.value = DEFAULT_WM_HANDLE;
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    if ('wmEnabled' in saved) wmToggle.checked = Boolean(saved.wmEnabled);
+    if (typeof saved.wmHandle === 'string' && saved.wmHandle) wmText.value = saved.wmHandle;
+  } catch (e) { /* 破損データは無視して初期値 */ }
+  wmText.disabled = !wmToggle.checked;
+}
+
+function saveSettings() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      wmEnabled: wmToggle.checked,
+      wmHandle: wmText.value.trim(),
+    }));
+  } catch (e) { /* プライベートモード等は無視 */ }
+}
+
+wmToggle.addEventListener('change', () => {
+  wmText.disabled = !wmToggle.checked;
+  saveSettings();
+  drawCertificate();
+});
+wmText.addEventListener('input', () => {
+  saveSettings();
+  drawCertificate();
+});
+
+document.getElementById('btnIssue').addEventListener('click', issue);
+document.getElementById('btnSave').addEventListener('click', saveImage);
+document.getElementById('btnShare').addEventListener('click', shareToX);
+
+loadSettings();
+issue(); // 開いた瞬間に1枚発行（即お楽しみ）
+</script>
+</body>
+</html>
